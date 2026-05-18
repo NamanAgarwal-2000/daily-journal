@@ -71,6 +71,21 @@
           <p id="entry-count" class="entry-count" aria-live="polite">0 entries</p>
         </div>
 
+        <div class="filters" role="search">
+          <div class="field field--compact">
+            <label class="field__label" for="search-input">Search</label>
+            <input
+              class="field__input"
+              type="search"
+              id="search-input"
+              placeholder="Search title, content, or tags..."
+              autocomplete="off"
+              aria-describedby="search-hint"
+            >
+            <p id="search-hint" class="field__hint">Filters as you type</p>
+          </div>
+        </div>
+
         <ul id="entry-list" class="entry-list" aria-live="polite"></ul>
 
         <p id="empty-state" class="empty-state" hidden>
@@ -85,6 +100,7 @@
   </div>
 
   <script src="js/entries.js"></script>
+  <script src="js/filter-entries.js"></script>
   <script src="js/markdown.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/render-entries.js"></script>
