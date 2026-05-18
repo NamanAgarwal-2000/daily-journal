@@ -1,5 +1,5 @@
 /**
- * Daily Journal — wires the entry form to storage and the UI.
+ * Daily Journal — wires the entry form, search, storage, and UI.
  */
 (function () {
   const form = document.getElementById("entry-form");
@@ -7,13 +7,21 @@
   const dateInput = document.getElementById("entry-date");
   const contentInput = document.getElementById("entry-content");
   const tagsInput = document.getElementById("entry-tags");
+  const searchInput = document.getElementById("search-input");
   const entryList = document.getElementById("entry-list");
   const emptyState = document.getElementById("empty-state");
   const entryCount = document.getElementById("entry-count");
 
+  let searchQuery = "";
+
   function refresh() {
-    const entries = Storage.getEntries();
-    RenderEntries.renderList(entries, entryList, emptyState, entryCount);
+    const allEntries = Storage.getEntries();
+    const filtered = FilterEntries.bySearch(allEntries, searchQuery);
+
+    RenderEntries.renderList(filtered, entryList, emptyState, entryCount, {
+      totalCount: allEntries.length,
+      searchQuery: searchQuery,
+    });
   }
 
   function handleSubmit(event) {
@@ -45,9 +53,15 @@
     refresh();
   }
 
+  function handleSearchInput() {
+    searchQuery = searchInput.value;
+    refresh();
+  }
+
   dateInput.value = Entries.todayISO();
   form.addEventListener("submit", handleSubmit);
   entryList.addEventListener("click", handleListClick);
+  searchInput.addEventListener("input", handleSearchInput);
 
   refresh();
 })();
