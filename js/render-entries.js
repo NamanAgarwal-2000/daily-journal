@@ -50,16 +50,33 @@ const RenderEntries = (function () {
     return li;
   }
 
-  function renderList(entries, listElement, emptyElement, countElement) {
+  function renderList(entries, listElement, emptyElement, countElement, options) {
+    options = options || {};
+    const totalStored = options.totalCount !== undefined ? options.totalCount : entries.length;
+    const shown = entries.length;
+    const hasSearch = Boolean(options.searchQuery && options.searchQuery.trim());
+
     listElement.innerHTML = "";
 
     entries.forEach(function (entry) {
       listElement.appendChild(createCard(Entries.normalize(entry)));
     });
 
-    const total = entries.length;
-    countElement.textContent = total + (total === 1 ? " entry" : " entries");
-    emptyElement.hidden = total > 0;
+    if (hasSearch && shown !== totalStored) {
+      countElement.textContent = "Showing " + shown + " of " + totalStored;
+    } else {
+      countElement.textContent = totalStored + (totalStored === 1 ? " entry" : " entries");
+    }
+
+    if (totalStored === 0) {
+      emptyElement.textContent = "No entries yet. Add your first journal note above.";
+      emptyElement.hidden = false;
+    } else if (shown === 0) {
+      emptyElement.textContent = "No entries match your search.";
+      emptyElement.hidden = false;
+    } else {
+      emptyElement.hidden = true;
+    }
   }
 
   return {
