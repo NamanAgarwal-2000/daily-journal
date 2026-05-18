@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sample-001",
+    "title": "Morning standup notes",
+    "date": "2026-05-15",
+    "tags": ["work", "team"],
+    "body": "## Standup\n\n- Finished the login bug fix\n- Blocked on API docs — asked **Priya** for help\n- Today: journal app Git practice",
+    "createdAt": "2026-05-15T09:00:00.000Z"
+  },
+  {
+    "id": "sample-002",
+    "title": "Weekend hike reflection",
+    "date": "2026-05-16",
+    "tags": ["personal", "health"],
+    "body": "Took the **forest trail** for 8 km. Felt tired but calm.\n\n### Grateful for\n- Sunshine after rain\n- Good conversation with a friend\n- No phone for two hours",
+    "createdAt": "2026-05-16T18:30:00.000Z"
+  },
+  {
+    "id": "sample-003",
+    "title": "Book notes: Deep Work",
+    "date": "2026-05-17",
+    "tags": ["ideas", "learning"],
+    "body": "Chapter on *attention residue* — switching tasks leaves mental baggage.\n\n- Schedule deep blocks\n- Batch shallow email\n- End day with a shutdown ritual",
+    "createdAt": "2026-05-17T21:00:00.000Z"
+  },
+  {
+    "id": "sample-004",
+    "title": "Git practice plan",
+    "date": "2026-05-18",
+    "tags": ["work", "learning", "git"],
+    "body": "# Goals for today\n\nPractice **feature branches** and small commits.\n\n1. init repo\n2. scaffold HTML\n3. add entry form\n4. filter + tags\n5. open PR on GitHub",
+    "createdAt": "2026-05-18T08:15:00.000Z"
+  },
+  {
+    "id": "sample-005",
+    "title": "Quick lunch idea log",
+    "date": "2026-05-18",
+    "tags": ["personal", "ideas"],
+    "body": "Tried chickpea salad with lemon — *simple and good*.\n\n- Add feta next time\n- Prep dressing on Sunday",
+    "createdAt": "2026-05-18T12:45:00.000Z"
+  }
+]
