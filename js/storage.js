@@ -1,16 +1,20 @@
 /**
  * localStorage helpers for journal entries.
- * Keeps persistence logic separate from UI code.
  */
 const Storage = (function () {
   const STORAGE_KEY = "dailyJournalEntries";
+
+  function normalizeEntry(entry) {
+    return Entries.normalize(entry);
+  }
 
   function getEntries() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(normalizeEntry);
     } catch (error) {
       console.warn("Could not read entries:", error);
       return [];
@@ -23,7 +27,7 @@ const Storage = (function () {
 
   function addEntry(entry) {
     const entries = getEntries();
-    entries.unshift(entry);
+    entries.unshift(normalizeEntry(entry));
     saveEntries(entries);
     return entries;
   }
@@ -36,21 +40,9 @@ const Storage = (function () {
     return entries;
   }
 
-  function replaceAll(entries) {
-    saveEntries(entries);
-    return entries;
-  }
-
-  function clearAll() {
-    localStorage.removeItem(STORAGE_KEY);
-  }
-
   return {
     getEntries: getEntries,
-    saveEntries: saveEntries,
     addEntry: addEntry,
     deleteEntry: deleteEntry,
-    replaceAll: replaceAll,
-    clearAll: clearAll,
   };
 })();
