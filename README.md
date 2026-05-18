@@ -12,7 +12,7 @@ Perfect for learning Git: small features, clear files, and a guided branch workf
 - **Markdown preview** — basic rendering (headings, bold, italic, lists)
 - **Sample data** — load demo entries from `data/sample-entries.json`
 - **Responsive layout** — works on mobile and desktop
-
+## Conflict practice from main branch
 ## Project structure
 
 ```
