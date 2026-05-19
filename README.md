@@ -13,6 +13,7 @@ Perfect for learning Git: small features, clear files, and a guided branch workf
 - **Sample data** — load demo entries from `data/sample-entries.json`
 - **Responsive layout** — works on mobile and desktop
 
+## Conflict practice for demo 
 ## Conflict practice from main branch
 ## Conflict practice from feature branch
 
